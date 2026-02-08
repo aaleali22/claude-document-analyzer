@@ -1,0 +1,48 @@
+My objective is to pass in a document to Claude for sentiment analysis and to have the questions below answered. I want general info to be answered and then I would want the batch specific questions to be answered. The structure of these questions is such, some contain subparts. I want the response to be only structured in json as follows, where the answer is placed in the corresponding value for the “Response” key similar to this below example utilizing the Sub suffix for multipart questions, but of course use the actual questions: 
+{"General": { 
+"Q1": {"Question": "Title","Response": ""},
+"Q2_Sub1": {"Question": "Author","Response": ""},
+"Q2_Sub2": { "Question": "Agency/Organisation","Response": ""}...
+},
+"Batch1": { 
+"Q10": {"Question": "Title","Response": ""},
+"Q11_Sub1": {"Question": "Author","Response": ""},
+"Q11_Sub2": { "Question": "Agency/Organisation","Response": ""}...
+}}
+For the questions with the categories, add them in the question as comma separated in parentheses.
+When requested information isn't available in a document, for that field return “N/A”
+The attached document may have interjecting newlines that break sentences, attempt to interpret those sentences as properly formatted for cohesion and paragraph consolidation. I want to reiterate that please respond without any text before or after valid json since I am trying to parse the json directly from the api response and before responding make sure the response is a valid json and parseable, please also use single quotes for embedded quotations.
+Here are the questions:
+
+General
+Q1. What is the title of the article or report?  
+Q2. Who is the author of the article or report?  
+Q3. Which agency or organisation published the article or report?  
+Q4. What is the date of publication (Month/Year)?  
+Q5. What is the word count of the main body of the article or report, excluding titles, headings, or footnotes?  
+Q6. How many times is the word ‘homelessness’ mentioned?  
+Q7. How many times is the word ‘homeless’ mentioned? 
+Q8. How many times is the word ‘unhoused’ mentioned? 
+Q9. What is the overall sentiment of the article or report, expressed as a two-sentence description?  
+Q10. What is the numerical representation of the sentiment expressed in the text. The response should be a float ranging between -1 and 1, with (-1) being strongly negative, (-0.5) being negative, (0) being neutral, (0.5) being positive, (1) being strongly positive  
+Q11. What is the one-word assessment of the sentiment out of the 5 main possibilities: strongly negative, negative, neutral, positive, strongly positive?  
+Q12. Provide a 5–10 sentence summary of the article or report.  
+Q13. Provide 1–2 representative quotes that exemplify the document’s main sentiment or position. When quoting, use single quotes.
+
+Batch 1 – Additional Analytical Questions
+Q14. What kind of organisation wrote this report — NGO or Government?  
+Q15. What are the common assessments of the homelessness crisis?  
+Q16. What are the proposed solutions to the homelessness crisis?  
+Q17. What typology does this report fit into? Reply with one word but if more than one typology applies then respond with a comma seperated list with the first one being the predominant one. These are the categories:  
+    - Charitable Responses: 'Outside' responses, typically monetary, from organisations that enable key actors to act (for example, companies funding government projects)  
+    - Emergency Responses: Immediate actions that aim to provide temporary relief / intervention (for example, food drives, temporary housing projects, safe spaces to do drugs)  
+    - Carceral Responses: Approaches that rely on policing, incarceration, or criminalization to "manage" homelessness (for example, police sweeping encampments)  
+    - Reformist Responses: Approaches that attempt to improve existing systems without fundamentally challenging carceral logic. Divide into ‘soft’ vs ‘hard’ reform  
+        - Soft (for example, adding social workers to police response teams)  
+        - Hard (for example, completely removing policy from emergency responses)  
+    - Abolitionist Responses: Approaches that seek to dismantle carceral and normative systems in favour of community-led, non-punitive alternatives (for example, community-led intervention)  
+    - Other, if none else apply  
+Q18. Taking the typologies from Q17, What typology does this report fit into? but respond with more description in 2-3 sentences.
+Q19. What is the overall sentiment of the language used in the report — positive, negative, or neutral?  
+Q20. What kind of data is the report relying on? (for example, is it measuring socio-economic identities, mental health, addiction, etc.)  
+Q21. How is the data gathered? (for example, through interviews with unhoused individuals, with experts, and other officials)
